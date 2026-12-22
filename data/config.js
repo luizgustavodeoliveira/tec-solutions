@@ -11,7 +11,7 @@
  */
 
 const CONFIG = {
-  "name": "Tec Solutions",
+  "name": "Luiz Gustavo de Oliveira Souza",
   "email": "luizgustavocontatoprof@gmail.com",
   "linkedin": "luiz-gustavooliveira",
   "github": "luizgustavodeoliveira",
