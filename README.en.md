@@ -8,12 +8,16 @@ Personal portfolio to showcase the technology solutions I build, with an admin p
 
 > The website itself is currently available in Portuguese only.
 
-<!--
-  SCREENSHOT: save the image as assets/screenshot.png and delete the first
-  and last lines of this block to make the image show up.
-
-![Website screenshot](assets/screenshot.png)
--->
+<table>
+  <tr>
+    <th>Light theme</th>
+    <th>Dark theme</th>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshot-light.png" alt="Website screenshot – light theme"></td>
+    <td><img src="assets/screenshot-dark.png" alt="Website screenshot – dark theme"></td>
+  </tr>
+</table>
 
 ---
 

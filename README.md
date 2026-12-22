@@ -6,12 +6,16 @@ Portfólio pessoal para exibir as soluções em tecnologia que desenvolvo, com u
 
 🔗 **[Acesse o site](https://luizgustavodeoliveira.github.io/tec-solutions/)**
 
-<!--
-  CAPTURA DE TELA: salve a imagem em assets/screenshot.png e apague a primeira
-  e a última linha deste bloco para a imagem aparecer.
-
-![Captura de tela do site](assets/screenshot.png)
--->
+<table>
+  <tr>
+    <th>Tema claro</th>
+    <th>Tema escuro</th>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshot-light.png" alt="Captura de tela do site – tema claro"></td>
+    <td><img src="assets/screenshot-dark.png" alt="Captura de tela do site – tema escuro"></td>
+  </tr>
+</table>
 
 ---
 
