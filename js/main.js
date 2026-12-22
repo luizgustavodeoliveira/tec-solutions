@@ -8,6 +8,30 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("theme", next);
 });
 
+// ===================== MENU MOBILE =====================
+const menuToggle = document.getElementById("menu-toggle");
+const nav = document.getElementById("nav");
+
+function setMenu(open) {
+  nav.classList.toggle("is-open", open);
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+
+if (menuToggle && nav) {
+  menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+  // Fecha ao escolher um link, ao clicar fora ou ao apertar Esc
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".header")) setMenu(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenu(false);
+  });
+}
+
 // ===================== DADOS DE CONFIGURAÇÃO =====================
 // Lê data/config.js e preenche todos os elementos marcados no HTML:
 //   data-config="name" | "logo"  -> nome
@@ -35,12 +59,20 @@ function applyConfig(config) {
     node.textContent = config.name;
   });
 
-  // Logo: a última palavra do nome fica destacada
+  // Logo: a última palavra do nome fica destacada.
+  // Gera duas versões: nome completo (desktop) e primeiro + último nome (celular).
+  function buildLogoName(className, firstPart, last) {
+    const wrapper = el("span", className, firstPart + (last ? " " : ""));
+    if (last) wrapper.appendChild(el("span", "logo__accent", last));
+    return wrapper;
+  }
+
   document.querySelectorAll('[data-config="logo"]').forEach((node) => {
     const words = config.name.trim().split(/\s+/);
     const last = words.length > 1 ? words.pop() : "";
-    node.textContent = words.join(" ") + (last ? " " : "");
-    if (last) node.appendChild(el("span", null, last));
+    node.textContent = "";
+    node.appendChild(buildLogoName("logo__full", words.join(" "), last));
+    node.appendChild(buildLogoName("logo__short", words[0], last));
   });
 
   document.querySelectorAll("[data-link]").forEach((node) => {
