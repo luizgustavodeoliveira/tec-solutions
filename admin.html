@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel de configuração</title>
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = saved || (prefersDark ? "dark" : "light");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <span class="logo">Painel<span>Admin</span></span>
+      <nav class="nav">
+        <a href="index.html" target="_blank" rel="noopener">Ver site ↗</a>
+        <a href="#" id="logout-btn" hidden>Sair</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container admin">
+
+    <!-- ===================== CONFIGURAÇÃO INICIAL ===================== -->
+    <section class="admin-card" id="view-setup" hidden>
+      <h1>Configuração inicial</h1>
+      <p class="admin-muted">
+        Conecte o painel ao repositório do site no GitHub. Isso é feito uma vez por navegador.
+        O token fica salvo <strong>criptografado com a sua senha</strong> apenas neste navegador.
+      </p>
+
+      <details class="admin-help">
+        <summary>Como criar o token do GitHub?</summary>
+        <ol>
+          <li>No GitHub, vá em <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+          <li>Clique em <strong>Generate new token</strong> e dê um nome (ex.: "Painel do site").</li>
+          <li>Em <strong>Repository access</strong>, escolha <strong>Only select repositories</strong> e selecione o repositório do site.</li>
+          <li>Em <strong>Permissions → Repository permissions</strong>, defina <strong>Contents</strong> como <strong>Read and write</strong>.</li>
+          <li>Gere o token, copie e cole abaixo. (Ele só é mostrado uma vez.)</li>
+        </ol>
+      </details>
+
+      <form id="setup-form" class="admin-form" autocomplete="off">
+        <div class="field-row">
+          <label class="field">
+            <span>Usuário do GitHub</span>
+            <input name="owner" required placeholder="seu-usuario">
+          </label>
+          <label class="field">
+            <span>Nome do repositório</span>
+            <input name="repo" required placeholder="site-exibicao">
+          </label>
+          <label class="field field--small">
+            <span>Branch</span>
+            <input name="branch" required value="main">
+          </label>
+        </div>
+        <label class="field">
+          <span>Token de acesso</span>
+          <input name="token" type="password" required placeholder="github_pat_...">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Crie uma senha para o painel</span>
+            <input name="password" type="password" required minlength="8" autocomplete="new-password">
+          </label>
+          <label class="field">
+            <span>Confirme a senha</span>
+            <input name="confirm" type="password" required minlength="8" autocomplete="new-password">
+          </label>
+        </div>
+        <button class="btn btn--primary" type="submit">Conectar</button>
+      </form>
+    </section>
+
+    <!-- ===================== LOGIN ===================== -->
+    <section class="admin-card admin-card--narrow" id="view-login" hidden>
+      <h1>Entrar no painel</h1>
+      <p class="admin-muted" id="login-repo"></p>
+      <form id="login-form" class="admin-form">
+        <label class="field">
+          <span>Senha</span>
+          <input name="password" type="password" required autocomplete="current-password" autofocus>
+        </label>
+        <button class="btn btn--primary" type="submit">Entrar</button>
+      </form>
+      <button class="link-btn" id="reset-btn" type="button">Esqueci a senha / conectar outro repositório</button>
+    </section>
+
+    <!-- ===================== EDITOR ===================== -->
+    <section id="view-editor" hidden>
+      <div class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" data-tab="config" type="button">Dados pessoais</button>
+        <button class="tab" role="tab" data-tab="projects" type="button">Projetos</button>
+      </div>
+
+      <!-- Dados pessoais -->
+      <div class="admin-card tab-panel" data-panel="config">
+        <form id="config-form" class="admin-form" novalidate>
+          <label class="field">
+            <span>Nome completo</span>
+            <input name="name" required>
+            <small>A última palavra aparece destacada em azul no logo.</small>
+          </label>
+          <label class="field">
+            <span>E-mail</span>
+            <input name="email" type="email" required>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Usuário do LinkedIn</span>
+              <input name="linkedin" required>
+              <small>O que vem depois de linkedin.com/in/ (pode colar o link inteiro).</small>
+            </label>
+            <label class="field">
+              <span>Usuário do GitHub</span>
+              <input name="github" required>
+              <small>O que vem depois de github.com/ (pode colar o link inteiro).</small>
+            </label>
+          </div>
+          <label class="field">
+            <span>WhatsApp</span>
+            <input name="whatsapp" required inputmode="numeric">
+            <small>55 + DDD + número, ex.: 5511912345678.</small>
+          </label>
+          <div class="admin-actions">
+            <button class="btn btn--primary" type="submit">Salvar dados</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Projetos -->
+      <div class="admin-card tab-panel" data-panel="projects" hidden>
+        <div id="projects-list" class="project-list"></div>
+        <p class="admin-muted" id="projects-empty">Nenhum projeto cadastrado. O site mostra "Em breve".</p>
+        <div class="admin-actions">
+          <button class="btn btn--ghost" id="add-project" type="button">+ Adicionar projeto</button>
+          <button class="btn btn--primary" id="save-projects" type="button">Salvar projetos</button>
+        </div>
+      </div>
+
+      <p class="admin-muted admin-note">
+        Após salvar, o GitHub Pages leva cerca de 1 minuto para publicar. Se o site ainda mostrar a versão antiga,
+        recarregue a página com <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>.
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="project-template">
+    <details class="project-item">
+      <summary>
+        <span class="project-item__title"></span>
+        <span class="project-item__controls">
+          <button type="button" data-action="up" aria-label="Mover para cima">↑</button>
+          <button type="button" data-action="down" aria-label="Mover para baixo">↓</button>
+          <button type="button" data-action="remove" class="danger" aria-label="Remover projeto">Remover</button>
+        </span>
+      </summary>
+      <div class="admin-form project-item__body">
+        <label class="field">
+          <span>Título *</span>
+          <input data-field="title" required>
+        </label>
+        <label class="field">
+          <span>Descrição *</span>
+          <textarea data-field="description" rows="3" required></textarea>
+        </label>
+        <label class="field">
+          <span>Tecnologias</span>
+          <input data-field="technologies" placeholder="HTML, CSS, JavaScript">
+          <small>Separe por vírgula.</small>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Link do repositório</span>
+            <input data-field="repo" type="url" placeholder="https://github.com/...">
+          </label>
+          <label class="field">
+            <span>Link da demo</span>
+            <input data-field="demo" type="url" placeholder="https://...">
+          </label>
+        </div>
+        <div class="field">
+          <span>Imagem</span>
+          <div class="image-field">
+            <img class="image-field__preview" alt="" hidden>
+            <div class="image-field__inputs">
+              <input data-field="image" placeholder="assets/projetos/imagem.png">
+              <label class="btn btn--ghost btn--small">
+                Enviar imagem
+                <input type="file" accept="image/*" data-upload hidden>
+              </label>
+            </div>
+          </div>
+          <small>A imagem enviada é salva no repositório na hora; o projeto só é atualizado ao clicar em "Salvar projetos".</small>
+        </div>
+      </div>
+    </details>
+  </template>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
