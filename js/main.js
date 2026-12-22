@@ -8,30 +8,6 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("theme", next);
 });
 
-// ===================== MENU MOBILE =====================
-const menuToggle = document.getElementById("menu-toggle");
-const nav = document.getElementById("nav");
-
-function setMenu(open) {
-  nav.classList.toggle("is-open", open);
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
-}
-
-if (menuToggle && nav) {
-  menuToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-  // Fecha ao escolher um link, ao clicar fora ou ao apertar Esc
-  nav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
-  });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".header")) setMenu(false);
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
-  });
-}
-
 // ===================== DADOS DE CONFIGURAÇÃO =====================
 // Lê data/config.js e preenche todos os elementos marcados no HTML:
 //   data-config="name" | "logo"  -> nome
