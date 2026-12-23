@@ -15,10 +15,11 @@ const PROJECTS = [
     "image": "assets/projetos/gerador-de-orcamento-1798069212744.png",
     "technologies": [
       "HTML",
-      "CSS e JavaScript puros",
-      "com testes automatizados nos cálculos."
+      "CSS",
+      "JavaScript",
+      "Testes automatizados"
     ],
     "repo": "https://github.com/luizgustavodeoliveira/gerador-orcamento-v1.git",
-    "demo": "https://luizgustavodeoliveira.github.io/gerador-orcamento-v1/"
+    "demo": "https://github.com/luizgustavodeoliveira/gerador-orcamento-v1"
   }
 ];
