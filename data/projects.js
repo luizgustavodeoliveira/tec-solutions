@@ -20,6 +20,6 @@ const PROJECTS = [
       "Testes automatizados"
     ],
     "repo": "https://github.com/luizgustavodeoliveira/gerador-orcamento-v1.git",
-    "demo": "https://github.com/luizgustavodeoliveira/gerador-orcamento-v1"
+    "demo": "https://luizgustavodeoliveira.github.io/gerador-orcamento-v1/"
   }
 ];
