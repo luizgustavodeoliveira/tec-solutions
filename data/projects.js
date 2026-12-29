@@ -21,5 +21,17 @@ const PROJECTS = [
     ],
     "repo": "https://github.com/luizgustavodeoliveira/gerador-orcamento-v1.git",
     "demo": "https://luizgustavodeoliveira.github.io/gerador-orcamento-v1/"
+  },
+  {
+    "title": "Cardápio Digital",
+    "description": "O cliente monta o pedido pelo celular, escolhe adicionais e vê o total na hora. A mensagem sai organizada para a loja, sem idas e vindas para perguntar endereço e troco. Nesta demonstração, o envio pelo WhatsApp é simulado.",
+    "image": "assets/projetos/cardapio-digital-1798587527212.png",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "repo": "https://github.com/luizgustavodeoliveira/cardapio-digital.git",
+    "demo": "https://luizgustavodeoliveira.github.io/cardapio-digital/"
   }
 ];
