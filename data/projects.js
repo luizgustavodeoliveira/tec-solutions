@@ -12,7 +12,7 @@ const PROJECTS = [
   {
     "title": "Gerador de Orçamento",
     "description": "Ferramenta para prestadores de serviço montarem orçamentos profissionais pelo celular ou computador. Calcula descontos e totais automaticamente, aceita a logo do prestador e gera o PDF direto no navegador. Os dados ficam somente no aparelho de quem usa.",
-    "image": "assets/projetos/gerador-de-orcamento-1798069212744.png",
+    "image": "assets/projetos/gerador-de-orcamento-1798587792913.png",
     "technologies": [
       "HTML",
       "CSS",
